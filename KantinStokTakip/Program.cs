@@ -5,13 +5,14 @@ namespace KantinStokTakip
     class Program
     {
         // Program belleğinde tutulacak örnek veriler
-        static string[] urunAdlari = { "Tost", "Ayran", "Çay", "Su", "Simit", "Kek" };
-        static double[] urunFiyatlari = { 45.0, 15.0, 10.0, 7.5, 15.0, 20.0 };
-        static int[] urunStoklari = { 12, 4, 25, 30, 3, 8 };
-        static int[] satilanAdetler = new int[6];
+       static string[] urunAdlari = { "Tost", "Ayran", "Çay", "Su", "Simit", "Kek" };
+static decimal[] urunFiyatlari = { 45.0m, 15.0m, 10.0m, 7.5m, 15.0m, 20.0m };
+static int[] urunStoklari = { 12, 4, 25, 30, 3, 8 };
+static int[] satilanAdetler = new int[urunAdlari.Length];
+static decimal[] satisTutarlari = new decimal[urunAdlari.Length];
 
-        const double KDV_ORANI = 0.20;
-        const int KRITIK_STOK_SINIRI = 5;
+const decimal KDV_ORANI = 0.20m;
+const int KRITIK_STOK_SINIRI = 5;
 
         static void Main(string[] args)
         {
@@ -40,7 +41,7 @@ namespace KantinStokTakip
                 switch (secim)
                 {
                     case 1: UrunleriListele(); break;
-                    case 2: Console.WriteLine("Satış eklenecek..."); break;
+                    case 2: SatisYap(); break;
                     case 3: Console.WriteLine("Kritik stok eklenecek..."); break;
                     case 4: Console.WriteLine("Arama eklenecek..."); break;
                     case 5: Console.WriteLine("Rapor eklenecek..."); break;
@@ -49,8 +50,92 @@ namespace KantinStokTakip
                 }
             }
         }
+        static void SatisYap()
+{
+    int[] sepet = new int[urunAdlari.Length];
+    decimal araToplam = 0;
 
+    UrunleriListele();
+
+    while (true)
+    {
+        Console.Write("Ürün no (0: tamamla, -1: iptal): ");
+        string giris = Console.ReadLine();
+
+        if (giris == null || giris == "-1")
+            return;
+
+        if (!int.TryParse(giris, out int no) ||
+            no < 0 || no > urunAdlari.Length)
+        {
+            Console.WriteLine("Geçersiz ürün numarası.");
+            continue;
+        }
+
+        if (no == 0)
+            break;
+
+        int i = no - 1;
+
+        Console.Write("Adet: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int adet)
+            || adet <= 0)
+        {
+            Console.WriteLine("Pozitif tam sayı giriniz.");
+            continue;
+        }
+
+        // Stok kontrolü
+        if (adet > urunStoklari[i] - sepet[i])
+        {
+            Console.WriteLine("Yetersiz stok!");
+            continue;
+        }
+
+        sepet[i] += adet;
+        araToplam += adet * urunFiyatlari[i];
+
+        Console.WriteLine($"Sepet: {araToplam:F2} TL");
+    }
+
+    if (araToplam == 0)
+    {
+        Console.WriteLine("Sepet boş.");
+        return;
+    }
+
+    // İndirim ve KDV hesaplama
+    decimal oran = araToplam >= 100m ? 0.10m : 0m;
+    decimal indirim = araToplam * oran;
+    decimal kdv = (araToplam - indirim) * KDV_ORANI;
+
+    Console.WriteLine("--- SATIŞ FİŞİ ---");
+
+    for (int i = 0; i < sepet.Length; i++)
+    {
+        if (sepet[i] == 0)
+            continue;
+
+        urunStoklari[i] -= sepet[i];
+        satilanAdetler[i] += sepet[i];
+
+        decimal tutar = urunFiyatlari[i] * sepet[i];
+
+        satisTutarlari[i] += tutar * (1m - oran);
+
+        Console.WriteLine(
+            $"{urunAdlari[i]} x {sepet[i]} = {tutar:F2} TL");
+    }
+
+    Console.WriteLine($"Ara toplam: {araToplam:F2} TL");
+    Console.WriteLine($"İndirim: {indirim:F2} TL");
+    Console.WriteLine($"KDV: {kdv:F2} TL");
+    Console.WriteLine($"Ödenecek: {araToplam - indirim + kdv:F2} TL");
+}
         static void UrunleriListele()
+        
+            
         {
             Console.WriteLine("\n--- ÜRÜN LİSTESİ ---");
 
