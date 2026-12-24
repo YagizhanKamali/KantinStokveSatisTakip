@@ -42,7 +42,7 @@ const int KRITIK_STOK_SINIRI = 5;
                 {
                     case 1: UrunleriListele(); break;
                     case 2: SatisYap(); break;
-                    case 3: Console.WriteLine("Kritik stok eklenecek..."); break;
+                    case 3: KritikStokKontrol(); break;
                     case 4: Console.WriteLine("Arama eklenecek..."); break;
                     case 5: Console.WriteLine("Rapor eklenecek..."); break;
                     case 0: devam = false; break;
@@ -133,6 +133,29 @@ const int KRITIK_STOK_SINIRI = 5;
     Console.WriteLine($"KDV: {kdv:F2} TL");
     Console.WriteLine($"Ödenecek: {araToplam - indirim + kdv:F2} TL");
 }
+        static void KritikStokKontrol()
+{
+    bool bulundu = false;
+
+    Console.WriteLine("\n--- KRİTİK STOK LİSTESİ ---");
+
+    for (int i = 0; i < urunAdlari.Length; i++)
+    {
+        if (urunStoklari[i] < KRITIK_STOK_SINIRI)
+        {
+            Console.WriteLine(
+                $"Kritik stok: {urunAdlari[i]} - {urunStoklari[i]} adet");
+
+            bulundu = true;
+        }
+    }
+
+    if (!bulundu)
+    {
+        Console.WriteLine("Kritik stok yok.");
+    }
+}
+        
         static void UrunleriListele()
         
             
