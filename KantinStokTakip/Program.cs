@@ -37,7 +37,7 @@ namespace KantinStokTakip
 
                 switch (secim)
                 {
-                    case 1: Console.WriteLine("Ürün listesi eklenecek..."); break;
+                    case 1: UrunleriListele(); break;
                     case 2: Console.WriteLine("Satış eklenecek..."); break;
                     case 3: Console.WriteLine("Kritik stok eklenecek..."); break;
                     case 4: Console.WriteLine("Arama eklenecek..."); break;
@@ -46,6 +46,15 @@ namespace KantinStokTakip
                     default: Console.WriteLine("Geçersiz seçim!"); break;
                 }
             }
+            static void UrunleriListele()
+{
+    Console.WriteLine("\n--- ÜRÜN LİSTESİ ---");
+
+    for (int i = 0; i < urunAdlari.Length; i++)
+    {
+        Console.WriteLine($"{i + 1}. {urunAdlari[i]} - Fiyat: {urunFiyatlari[i]:F2} TL - Stok: {urunStoklari[i]}");
+    }
+}
         }
     }
 }
