@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace KantinStokTakip
 {
@@ -7,7 +7,7 @@ namespace KantinStokTakip
         // Program belleğinde tutulacak örnek veriler
         static string[] urunAdlari = { "Tost", "Ayran", "Çay", "Su", "Simit", "Kek" };
         static double[] urunFiyatlari = { 45.0, 15.0, 10.0, 7.5, 15.0, 20.0 };
-        static int[] urunStoklari = { 12, 4, 25, 30, 3, 8 }; // 5 altı kritik stok
+        static int[] urunStoklari = { 12, 4, 25, 30, 3, 8 };
         static int[] satilanAdetler = new int[6];
 
         const double KDV_ORANI = 0.20;
@@ -16,6 +16,7 @@ namespace KantinStokTakip
         static void Main(string[] args)
         {
             bool devam = true;
+
             while (devam)
             {
                 Console.WriteLine("\n=== KANTİN STOK VE SATIŞ TAKİP SİSTEMİ ===");
@@ -29,6 +30,7 @@ namespace KantinStokTakip
 
                 string giris = Console.ReadLine();
                 if (giris == null) return;
+
                 if (!int.TryParse(giris, out int secim))
                 {
                     Console.WriteLine("Lütfen geçerli bir sayı giriniz!");
@@ -46,15 +48,16 @@ namespace KantinStokTakip
                     default: Console.WriteLine("Geçersiz seçim!"); break;
                 }
             }
-            static void UrunleriListele()
-{
-    Console.WriteLine("\n--- ÜRÜN LİSTESİ ---");
+        }
 
-    for (int i = 0; i < urunAdlari.Length; i++)
-    {
-        Console.WriteLine($"{i + 1}. {urunAdlari[i]} - Fiyat: {urunFiyatlari[i]:F2} TL - Stok: {urunStoklari[i]}");
-    }
-}
+        static void UrunleriListele()
+        {
+            Console.WriteLine("\n--- ÜRÜN LİSTESİ ---");
+
+            for (int i = 0; i < urunAdlari.Length; i++)
+            {
+                Console.WriteLine($"{i + 1}. {urunAdlari[i]} - Fiyat: {urunFiyatlari[i]:F2} TL - Stok: {urunStoklari[i]}");
+            }
         }
     }
 }
