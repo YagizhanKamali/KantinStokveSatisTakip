@@ -43,7 +43,7 @@ const int KRITIK_STOK_SINIRI = 5;
                     case 1: UrunleriListele(); break;
                     case 2: SatisYap(); break;
                     case 3: KritikStokKontrol(); break;
-                    case 4: Console.WriteLine("Arama eklenecek..."); break;
+                    case 4: UrunAra(); break;
                     case 5: Console.WriteLine("Rapor eklenecek..."); break;
                     case 0: devam = false; break;
                     default: Console.WriteLine("Geçersiz seçim!"); break;
@@ -153,6 +153,40 @@ const int KRITIK_STOK_SINIRI = 5;
     if (!bulundu)
     {
         Console.WriteLine("Kritik stok yok.");
+    }
+}
+        static void UrunAra()
+{
+    Console.Write("Aranacak ürün adını giriniz: ");
+    string aranan = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(aranan))
+    {
+        Console.WriteLine("Ürün adı boş olamaz.");
+        return;
+    }
+
+    var turkce = System.Globalization.CultureInfo
+        .GetCultureInfo("tr-TR");
+
+    aranan = aranan.Trim().ToLower(turkce);
+
+    bool bulundu = false;
+
+    for (int i = 0; i < urunAdlari.Length; i++)
+    {
+        if (urunAdlari[i].ToLower(turkce).Contains(aranan))
+        {
+            Console.WriteLine(
+                $"{urunAdlari[i]} - Fiyat: {urunFiyatlari[i]:F2} TL - Stok: {urunStoklari[i]}");
+
+            bulundu = true;
+        }
+    }
+
+    if (!bulundu)
+    {
+        Console.WriteLine("Ürün bulunamadı.");
     }
 }
         
