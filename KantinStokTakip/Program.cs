@@ -43,8 +43,8 @@ const int KRITIK_STOK_SINIRI = 5;
                     case 1: UrunleriListele(); break;
                     case 2: SatisYap(); break;
                     case 3: KritikStokKontrol(); break;
-                    case 4: Console.WriteLine("Arama eklenecek..."); break;
-                    case 5: Console.WriteLine("Rapor eklenecek..."); break;
+                    case 4: UrunAra(); break;
+                    case 5: RaporGoster(); break;
                     case 0: devam = false; break;
                     default: Console.WriteLine("Geçersiz seçim!"); break;
                 }
@@ -154,6 +154,74 @@ const int KRITIK_STOK_SINIRI = 5;
     {
         Console.WriteLine("Kritik stok yok.");
     }
+}
+        static void UrunAra()
+{
+    Console.Write("Aranacak ürün adını giriniz: ");
+    string aranan = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(aranan))
+    {
+        Console.WriteLine("Ürün adı boş olamaz.");
+        return;
+    }
+
+    var turkce = System.Globalization.CultureInfo
+        .GetCultureInfo("tr-TR");
+
+    aranan = aranan.Trim().ToLower(turkce);
+
+    bool bulundu = false;
+
+    for (int i = 0; i < urunAdlari.Length; i++)
+    {
+        if (urunAdlari[i].ToLower(turkce).Contains(aranan))
+        {
+            Console.WriteLine(
+                $"{urunAdlari[i]} - Fiyat: {urunFiyatlari[i]:F2} TL - Stok: {urunStoklari[i]}");
+
+            bulundu = true;
+        }
+    }
+
+    if (!bulundu)
+    {
+        Console.WriteLine("Ürün bulunamadı.");
+    }
+}
+        static decimal ToplamEnvanterDegeri(int i)
+{
+    if (i >= urunAdlari.Length)
+        return 0m;
+
+    return urunStoklari[i] * urunFiyatlari[i]
+        + ToplamEnvanterDegeri(i + 1);
+}
+
+static decimal ToplamCiro(int i)
+{
+    if (i >= satisTutarlari.Length)
+        return 0m;
+
+    return satisTutarlari[i] + ToplamCiro(i + 1);
+}
+
+static void RaporGoster()
+{
+    Console.WriteLine("\n--- ENVANTER VE CİRO RAPORU ---");
+
+    decimal envanter = ToplamEnvanterDegeri(0);
+    decimal ciro = ToplamCiro(0);
+    decimal tahsilat = ciro * (1m + KDV_ORANI);
+
+    Console.WriteLine(
+        $"Toplam Envanter Değeri: {envanter:F2} TL");
+
+    Console.WriteLine(
+        $"Toplam Ciro (KDV Hariç): {ciro:F2} TL");
+
+    Console.WriteLine(
+        $"Toplam Tahsilat (KDV Dahil): {tahsilat:F2} TL");
 }
         
         static void UrunleriListele()
